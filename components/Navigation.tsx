@@ -6,6 +6,8 @@ import { useState } from 'react';
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
 
+  const [locationsOpen, setLocationsOpen] = useState(false);
+
   const navLinks = [
     { href: '/', label: 'Home' },
     { href: '/about', label: 'About' },
@@ -13,6 +15,11 @@ export default function Navigation() {
     { href: '/schedule', label: 'Schedule' },
     { href: '/pricing', label: 'Pricing' },
     { href: '/contact', label: 'Contact' },
+  ];
+
+  const locationLinks = [
+    { href: '/locations/aloha', label: 'Aloha' },
+    { href: '/locations/independence-monmouth', label: 'Independence/Monmouth' },
   ];
 
   return (
@@ -28,7 +35,7 @@ export default function Navigation() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-8">
+          <div className="hidden md:flex space-x-8 items-center">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -38,6 +45,31 @@ export default function Navigation() {
                 {link.label}
               </Link>
             ))}
+            <div className="relative">
+              <button
+                onClick={() => setLocationsOpen(!locationsOpen)}
+                onBlur={() => setTimeout(() => setLocationsOpen(false), 200)}
+                className="text-gray-300 hover:text-red-600 transition-colors duration-200 font-medium flex items-center"
+              >
+                Locations
+                <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              {locationsOpen && (
+                <div className="absolute top-full mt-2 bg-black border border-gray-800 rounded-lg shadow-lg min-w-[200px]">
+                  {locationLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="block px-4 py-2 text-gray-300 hover:text-red-600 hover:bg-gray-900 transition-colors duration-200"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Mobile menu button */}
@@ -76,6 +108,19 @@ export default function Navigation() {
                 {link.label}
               </Link>
             ))}
+            <div className="py-2">
+              <div className="text-gray-300 font-medium mb-2">Locations</div>
+              {locationLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="block py-2 pl-4 text-gray-300 hover:text-red-600 transition-colors duration-200"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
           </div>
         )}
       </div>
